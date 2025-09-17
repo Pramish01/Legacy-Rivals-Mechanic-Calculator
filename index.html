@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legacy Roleplay Rivals</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="fade-in">
+        <div class="logo">
+            <img src="rivals.png" alt="Logo">
+        </div>
+        <h1>Legacy Roleplay Rivals</h1>
+    </header>
+
+    <div class="content-wrapper fade-in">
+        <div class="table-container">
+            <h2>Mechanic Calculator Table</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item Name</th>
+                        <th>Quantity</th>
+                        <th>Per piece ($)</th>
+                        <th>Price ($)</th>
+                    </tr>
+                </thead>
+                <tbody id="calculator-body">
+                    </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3">TOTAL BILL</td>
+                        <td id="total-bill">0.00</td>
+                    </tr>
+                    <tr>
+                        <td colspan="4" style="text-align: center;">
+                            <button id="reset-btn">Reset Calculator</button>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="table-container">
+            <h2>Dress Code</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Number</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Pants</td><td>139</td></tr>
+                    <tr><td>UnderShirt</td><td>15</td></tr>
+                    <tr><td>Shirt</td><td>223</td></tr>
+                    <tr><td>Arms</td><td>92</td></tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="2" class="no-border" style="padding: 0;">
+                            <ul class="rules-list">
+                                <li>Must be on duty to repair any vehicle.</li>
+                                <li>Proper dress is compulsory while repairing vehicles.</li>
+                                <li>No extra charges from customers.</li>
+                                <li>Always be polite and professional.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const items = [
+            { name: "Aluminium", perPiece: 95 },
+            { name: "Scrap Metal", perPiece: 70 },
+            { name: "Steel", perPiece: 125 },
+            { name: "Rubber", perPiece: 25 },
+            { name: "Glass", perPiece: 45 },
+            { name: "Motor oil", perPiece: 650 },
+            { name: "Adv Repair Kit", perPiece: 800 }
+        ];
+
+        const calculatorBody = document.getElementById('calculator-body');
+        const totalBillDisplay = document.getElementById('total-bill');
+        const resetButton = document.getElementById('reset-btn');
+
+        function updatePrice(event) {
+            const row = event.target.closest('tr');
+            const quantityInput = row.querySelector('.quantity-input');
+            const perPiece = parseFloat(row.querySelector('.per-piece-cell').textContent);
+            const priceCell = row.querySelector('.price-cell');
+            
+            let quantity = parseInt(quantityInput.value) || 0;
+            
+            if (quantity < 0) {
+                quantity = 0;
+                quantityInput.value = 0;
+            }
+            
+            const price = quantity * perPiece;
+            
+            priceCell.textContent = price.toFixed(2);
+            updateTotalBill();
+        }
+
+        function updateTotalBill() {
+            let total = 0;
+            document.querySelectorAll('.price-cell').forEach(cell => {
+                total += parseFloat(cell.textContent) || 0;
+            });
+            totalBillDisplay.textContent = total.toFixed(2);
+        }
+
+        function resetCalculator() {
+            document.querySelectorAll('.quantity-input').forEach(input => {
+                input.value = 0;
+            });
+            document.querySelectorAll('.price-cell').forEach(cell => {
+                cell.textContent = '0.00';
+            });
+            totalBillDisplay.textContent = '0.00';
+        }
+
+        resetButton.addEventListener('click', resetCalculator);
+
+        items.forEach(item => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${item.name}</td>
+                <td><input type="number" class="quantity-input" value="0" min="0" oninput="updatePrice(event)"></td>
+                <td class="per-piece-cell">${item.perPiece.toFixed(2)}</td>
+                <td class="price-cell">0.00</td>
+            `;
+            calculatorBody.appendChild(row);
+        });
+    </script>
+</body>
+</html>
