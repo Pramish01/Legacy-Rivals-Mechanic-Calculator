@@ -139,7 +139,6 @@ input[type="number"] {
     }
 }
 
-/* Animation Keyframes */
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -151,13 +150,11 @@ input[type="number"] {
     }
 }
 
-/* Apply Animation */
 .fade-in {
     animation: fadeInUp 1s ease-out forwards;
     opacity: 0;
 }
 
-/* Add a delay to each element to make them appear sequentially */
 header.fade-in {
     animation-delay: 0.2s;
 }
